@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width"><title>Autoresearch progress</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.3rem .6rem;border-bottom:1px solid #8886;white-space:nowrap}td.text{white-space:normal;overflow-wrap:anywhere;min-width:14rem}
+svg{width:100%}circle{stroke:currentColor;stroke-width:2;fill:none}.kept{fill:currentColor}</style></head>
+<body><h1>提高預測 TenYearCHD 的 5-fold CV AUC</h1>
+<pre>Iteration 8 of 8. Kept 4, undone 4.
+Metric: 0.723108 at the start, best 0.728162 (higher_is_better, noise 0), commit eebc5b6.
+No final check was set.</pre>
+<svg viewBox="0 0 800 200" role="img" aria-label="Metric of each attempt, from 0.721716 to 0.728162"><circle cx="10.0" cy="151.1" r="5" class="kept"><title>0: 0.723108 baseline</title></circle><circle cx="107.5" cy="190.0" r="5" class="other"><title>1: 0.721716 discard</title></circle><circle cx="205.0" cy="110.7" r="5" class="kept"><title>2: 0.724555 keep</title></circle><circle cx="302.5" cy="74.3" r="5" class="kept"><title>3: 0.72586 keep</title></circle><circle cx="400.0" cy="124.1" r="5" class="other"><title>4: 0.724075 discard</title></circle><circle cx="497.5" cy="186.2" r="5" class="other"><title>5: 0.721853 discard</title></circle><circle cx="595.0" cy="177.9" r="5" class="other"><title>6: 0.722151 discard</title></circle><circle cx="692.5" cy="17.2" r="5" class="kept"><title>7: 0.727905 keep</title></circle><circle cx="790.0" cy="10.0" r="5" class="kept"><title>8: 0.728162 keep</title></circle></svg>
+<p>Filled: baseline and kept. Hollow: every other attempt.</p>
+<div class="wide" role="region" aria-label="All attempts" tabindex="0"><table><thead><tr><th scope="col">Iteration</th><th scope="col">Status</th><th scope="col">Metric</th><th scope="col">Change</th><th scope="col">Guard</th><th scope="col">Commit</th><th scope="col">Description</th><th scope="col">Time (UTC)</th></tr></thead>
+<tbody><tr><td>8</td><td>keep</td><td>0.728162</td><td>+0.000257</td><td>pass</td><td>eebc5b6</td><td class="text">數值欄補值由中位數改為 KNN（k=25），避免把缺支數的吸菸者補成 0 支</td><td>2026-12-30 12:51</td></tr>
+<tr><td>7</td><td>keep</td><td>0.727905</td><td>+0.002045</td><td>pass</td><td>470cd24</td><td class="text">移除舒張壓、BMI、心率三個弱訊號變項</td><td>2026-12-30 12:51</td></tr>
+<tr><td>6</td><td>discard</td><td>0.722151</td><td>-0.003709</td><td>-</td><td>866294e</td><td class="text">年齡、收縮壓、血糖、膽固醇、BMI 改用三次樣條</td><td>2026-12-30 12:51</td></tr>
+<tr><td>5</td><td>discard</td><td>0.721853</td><td>-0.004007</td><td>-</td><td>0625b63</td><td class="text">加入年齡、性別、收縮壓、吸菸支數、血糖的兩兩交互作用</td><td>2026-12-30 12:51</td></tr>
+<tr><td>4</td><td>discard</td><td>0.724075</td><td>-0.001785</td><td>-</td><td>d34101c</td><td class="text">與淺層梯度提升樹（HGB）做機率平均</td><td>2026-12-30 12:50</td></tr>
+<tr><td>3</td><td>keep</td><td>0.72586</td><td>+0.001305</td><td>pass</td><td>8d1b410</td><td class="text">教育程度改為 one-hot 類別編碼</td><td>2026-12-30 12:50</td></tr>
+<tr><td>2</td><td>keep</td><td>0.724555</td><td>+0.001447</td><td>pass</td><td>db76dfd</td><td class="text">加強 L2 正則化（C 由 1 改為 0.01）</td><td>2026-12-30 12:50</td></tr>
+<tr><td>1</td><td>discard</td><td>0.721716</td><td>-0.001392</td><td>-</td><td>55e0d5c</td><td class="text">偏態連續變項（血糖、膽固醇、血壓、BMI、心率）取對數</td><td>2026-12-30 12:50</td></tr>
+<tr><td>0</td><td>baseline</td><td>0.723108</td><td>0.0</td><td>pass</td><td>910c04b</td><td class="text">initial state (noise 0)</td><td>2026-12-30 12:50</td></tr></tbody></table></div>
+</body></html>

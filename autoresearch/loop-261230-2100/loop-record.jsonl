@@ -1,0 +1,26 @@
+{"type":"start","ts":"2026-12-30T12:50:25.693Z","config":{"goal":"提高預測 TenYearCHD 的 5-fold CV AUC","metric":"5-fold CV AUC","scope":"model.py","direction":"higher_is_better","verify":".venv/bin/python evaluate.py","guard":".venv/bin/python guard.py","finalCheck":"","cwd":"","iterations":8,"timeLimit":null,"legacy":"","scorer":["model_data/train.csv","evaluate.py","guard.py"],"rewritten":[],"userFiles":[],"hashes":{"model_data/train.csv":"13d6cf68bc04cd1f9f3c5749b900ceded567a26d95f7adcd229b226de6c9ce9d","evaluate.py":"16571da01f7ab92b6680529ff1960033fe4062d3b3411cc4576d574a80b8c280","guard.py":"215455d9f140ba3e098e7757cd52ad895eccc2662601f42854b97260f06a142e"}},"head":"910c04baca0923b6fdad2bd583beb01c2fd62236","metric":0.723108,"noise":0,"iteration":0,"generated":[]}
+{"type":"attempt","ts":"2026-12-30T12:50:26.144Z","iteration":1,"commit":"55e0d5cf531f1f2bc96a9b0f1618f758bacc7659","description":"偏態連續變項（血糖、膽固醇、血壓、BMI、心率）取對數","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:50:27.560Z","status":"discard","kept":false,"metric":0.721716,"delta":"-0.001392","guard":"-","generated":[]}
+{"type":"done","ts":"2026-12-30T12:50:27.711Z","head":"b9b2d6aec78d0a0004e299a618dd78aa40146bc3"}
+{"type":"attempt","ts":"2026-12-30T12:50:34.492Z","iteration":2,"commit":"db76dfd0c0961e169dc9b624ec36c212fa0b5eec","description":"加強 L2 正則化（C 由 1 改為 0.01）","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:50:35.943Z","status":"keep","kept":true,"metric":0.724555,"delta":"+0.001447","guard":"pass","generated":[]}
+{"type":"done","ts":"2026-12-30T12:50:35.944Z","head":"db76dfd0c0961e169dc9b624ec36c212fa0b5eec"}
+{"type":"attempt","ts":"2026-12-30T12:50:44.631Z","iteration":3,"commit":"8d1b410a84d7041ac342297cc3f44a2ba7e0cf2a","description":"教育程度改為 one-hot 類別編碼","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:50:46.098Z","status":"keep","kept":true,"metric":0.72586,"delta":"+0.001305","guard":"pass","generated":[]}
+{"type":"done","ts":"2026-12-30T12:50:46.099Z","head":"8d1b410a84d7041ac342297cc3f44a2ba7e0cf2a"}
+{"type":"attempt","ts":"2026-12-30T12:50:52.890Z","iteration":4,"commit":"d34101c9bb25793654805a81cb9df44344e815a4","description":"與淺層梯度提升樹（HGB）做機率平均","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:50:55.068Z","status":"discard","kept":false,"metric":0.724075,"delta":"-0.001785","guard":"-","generated":[]}
+{"type":"done","ts":"2026-12-30T12:50:55.215Z","head":"06a628378e65a4c145ed5f3e7d07bb45026af385"}
+{"type":"attempt","ts":"2026-12-30T12:51:01.647Z","iteration":5,"commit":"0625b63184bc4b3eba3ccfaea5de869af8bef6bf","description":"加入年齡、性別、收縮壓、吸菸支數、血糖的兩兩交互作用","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:51:03.078Z","status":"discard","kept":false,"metric":0.721853,"delta":"-0.004007","guard":"-","generated":[]}
+{"type":"done","ts":"2026-12-30T12:51:03.228Z","head":"bfa37c41caf85c82e16a1f2d39fe5377f01111a1"}
+{"type":"attempt","ts":"2026-12-30T12:51:11.662Z","iteration":6,"commit":"866294e53481550e0ffca2cab1f433b7c7e3eb37","description":"年齡、收縮壓、血糖、膽固醇、BMI 改用三次樣條","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:51:13.130Z","status":"discard","kept":false,"metric":0.722151,"delta":"-0.003709","guard":"-","generated":[]}
+{"type":"done","ts":"2026-12-30T12:51:13.282Z","head":"b0b877a1d02fe08b7f61318f2b0f0c09e56e02df"}
+{"type":"attempt","ts":"2026-12-30T12:51:13.785Z","iteration":7,"commit":"470cd24cf8a56f4d6f39b54ce48ca25509a10778","description":"移除舒張壓、BMI、心率三個弱訊號變項","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:51:15.255Z","status":"keep","kept":true,"metric":0.727905,"delta":"+0.002045","guard":"pass","generated":[]}
+{"type":"done","ts":"2026-12-30T12:51:15.256Z","head":"470cd24cf8a56f4d6f39b54ce48ca25509a10778"}
+{"type":"attempt","ts":"2026-12-30T12:51:23.775Z","iteration":8,"commit":"eebc5b6c77b1c6eca4b747bc16ea3fc52d87289f","description":"數值欄補值由中位數改為 KNN（k=25），避免把缺支數的吸菸者補成 0 支","forkSelect":false}
+{"type":"result","ts":"2026-12-30T12:51:25.358Z","status":"keep","kept":true,"metric":0.728162,"delta":"+0.000257","guard":"pass","generated":[]}
+{"type":"done","ts":"2026-12-30T12:51:25.359Z","head":"eebc5b6c77b1c6eca4b747bc16ea3fc52d87289f"}
+{"type":"finish","ts":"2026-12-30T12:51:25.630Z","final":null}

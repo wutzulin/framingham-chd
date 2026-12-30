@@ -1,0 +1,13 @@
+{
+ "seed": 20261230,
+ "train": {
+  "n": 3392,
+  "chd": 515,
+  "sha256": "13d6cf68bc04cd1f9f3c5749b900ceded567a26d95f7adcd229b226de6c9ce9d"
+ },
+ "test": {
+  "n": 848,
+  "chd": 129,
+  "sha256": "aa1695335d7182f661bfc391eb07be05e245b7d80e938fe06a3d9283c0ea71f6"
+ }
+}
