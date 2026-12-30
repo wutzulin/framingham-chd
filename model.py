@@ -1,10 +1,14 @@
 """預測模型：autoresearch 唯一可以修改的檔案。"""
+from sklearn.compose import make_column_transformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 def build_model():
-    """中位數補值 + 標準化 + 較強 L2 正則化（C=0.01）的 logistic regression（全部在 Pipeline 內，只用訓練折 fit）。"""
-    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.01, max_iter=2000))
+    """教育程度改為 one-hot；其餘中位數補值 + 標準化；L2 logistic regression（C=0.01）。"""
+    edu = make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore"))
+    num = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
+    prep = make_column_transformer((edu, ["education"]), remainder=num)
+    return make_pipeline(prep, LogisticRegression(C=0.01, max_iter=2000))
