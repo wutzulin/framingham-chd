@@ -6,5 +6,5 @@ from sklearn.preprocessing import StandardScaler
 
 
 def build_model():
-    """基準：中位數補值 + 標準化 + logistic regression（全部在 Pipeline 內，只用訓練折 fit）。"""
-    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(max_iter=2000))
+    """中位數補值 + 標準化 + 較強 L2 正則化（C=0.01）的 logistic regression（全部在 Pipeline 內，只用訓練折 fit）。"""
+    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.01, max_iter=2000))
