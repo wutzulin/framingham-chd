@@ -1,5 +1,10 @@
 # 實作題文字回答
 
+- GitHub repo：<https://github.com/wutzulin/framingham-chd>
+- 最終互動報告：<https://wutzulin.github.io/framingham-chd/reports/final_report_v2.html>
+- 描述性統計報告：<https://wutzulin.github.io/framingham-chd/reports/descriptive_report_v1.html>
+- 加分題 draft PR：<https://github.com/wutzulin/framingham-chd/pull/1>（講義 `docs/講義.md`，在 `handout` 分支）
+
 ## 第 1 題：發現了哪些資料問題
 
 資料 4,240 列 × 16 欄，沒有重複列。
@@ -32,7 +37,7 @@
 
 外掛沒有安裝進 Claude Code，而是下載 v2.3.1 原始碼，依它的 `/autoresearch` 流程執行，由外掛的 `scorekeeper.cjs` 計分並決定保留或撤回。
 
-結果：CV AUC 0.7231 → 0.7282，保留 4 輪、放棄 4 輪。增幅 0.005 小於各折標準差 0.025，不能說有實質進步。最終模型在 test set 只評估一次：**AUC 0.7230，95% CI 0.6763–0.7693**（n=848，分層 bootstrap 5,000 次）。基準模型沒有在 test 上評估，所以不知道最終模型在 test 上是否勝過基準。
+結果：CV AUC 0.7231 → 0.7282，保留 4 輪、放棄 4 輪。用相同五折逐折比較，五折都上升，每折多 0.0007–0.0082，平均 0.0051。但幅度很小，而且模型就是看這五折的分數挑出來的，增幅會偏樂觀，所以只能說改善有限。最終模型在 test set 只評估一次：**AUC 0.7230，95% CI 0.6763–0.7693**（n=848，分層 bootstrap 5,000 次）。基準模型沒有在 test 上評估，所以不知道最終模型在 test 上是否勝過基準。
 
 ### CV 分數和 test 分數，哪一個適合對外報告？
 

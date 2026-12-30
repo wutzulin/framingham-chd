@@ -44,6 +44,7 @@ def details(title, tbl):
 
 def build(version):
     d, c, t, s, R = load_json("describe.json"), load_json("clean.json"), load_json("test_result.json"), load_json("split.json"), read_rounds()
+    F = load_json("cv_folds.json")
     base, best = R[0]["metric"], max(r["metric"] for r in R if r["status"] != "discard")
     kept, dropped = sum(r["status"] == "keep" for r in R), sum(r["status"] == "discard" for r in R)
     lo, hi = t["ci95"]
@@ -71,8 +72,12 @@ def build(version):
     tb = "".join(f"<tr><td>{r['i']}</td><td>{html.escape(r['desc'])}</td><td>{r['metric']:.6f}</td><td>{r['zh']}</td><td>{commit_link(r['commit'])}</td></tr>" for r in R)
     s3 = card("autoresearch 各輪的 CV 分數", '<div id="c-loop"></div>', [("evaluate.py", "cv_auc"), ("model.py", "build_model")],
               "每個點是一輪嘗試；藍點保留，灰點放棄並撤回；藍線是目前最佳分數。縱軸沒有從 0 開始，差距看起來會比實際大。",
-              f"{len(R) - 1} 輪中保留 {kept} 輪、放棄 {dropped} 輪，CV AUC 由 {base:.4f} 到 {best:.4f}（+{best - base:.4f}）。增幅小於各折之間的標準差（約 0.025），不能說有實質進步。簡化模型略有幫助，加入樹模型、交互作用與樣條都沒有。",
+              f"{len(R) - 1} 輪中保留 {kept} 輪、放棄 {dropped} 輪，CV AUC 由 {base:.4f} 到 {best:.4f}（+{best - base:.4f}）。實質改善有限，理由見下一張圖。簡化模型略有幫助，加入樹模型、交互作用與樣條都沒有。",
               f'<div class="scroll"><table class="text"><thead><tr><th>輪次</th><th>改了什麼</th><th>CV AUC</th><th>結果</th><th>commit</th></tr></thead><tbody>{tb}</tbody></table></div><p class="meta">原始紀錄：{link(LOOP)}</p>')
+    s3 += card("基準與最終模型：同一折互相比較", '<div id="c-fold"></div>', [("src/s04b_cv_folds.py", "compare_folds")],
+               "每一折的兩個點用的是同一批人，所以要看同一折內藍點比灰點高多少。各折之間的高低差，主要來自每折的人不同。縱軸沒有從 0 開始。",
+               f"{F['n_up']}/5 折上升，每折多 {min(F['diff']):.4f} 到 {max(F['diff']):.4f}，平均 {F['mean_diff']:.4f}。方向一致但幅度很小；而且模型就是依這五折的分數挑選的，這個增幅會偏樂觀。",
+               details("看表格", table([[f"第 {i} 折", f"{b:.4f}", f"{f:.4f}", f"{x:+.4f}"] for i, (b, f, x) in enumerate(zip(F["baseline"], F["final"], F["diff"]), 1)], ["折", "基準", "最終模型", "差"])))
     s4 = f"""<div class="tiles"><div class="tile"><b>{t['auc']:.3f}</b><span>test AUC</span></div><div class="tile"><b>{lo:.3f}–{hi:.3f}</b><span>95% 信賴區間</span></div>
 <div class="tile"><b>{t['n']} 人</b><span>test set（CHD {t['chd']} 人）</span></div><div class="tile"><b>{best:.3f}</b><span>對照：CV AUC</span></div></div>"""
     s4 += card("Test set 的 ROC 曲線", '<div id="c-roc"></div>', [("src/s04_final_test.py", "assess"), ("src/s04_final_test.py", "bootstrap_ci")],
@@ -92,11 +97,11 @@ def build(version):
 <nav role="tablist">{''.join(f'<button role="tab" data-s="{i}">{n}</button>' for i, n, _ in secs)}</nav>
 {''.join(f'<section id="{i}"><h2>{n}</h2>{b}</section>' for i, n, b in secs)}"""
     path = ROOT / "reports" / f"final_report_{version}.html"
-    path.write_text(page("Framingham 最終成果報告", body, {"init": "initFinal", "missing": c["missing"], "dist": d["dist"], "rows": rows, "rounds": R, "test": t}), encoding="utf-8")
+    path.write_text(page("Framingham 最終成果報告", body, {"init": "initFinal", "missing": c["missing"], "dist": d["dist"], "rows": rows, "rounds": R, "folds": F, "test": t}), encoding="utf-8")
     print(f"已產生 {path.relative_to(ROOT)}；連結指向 {REPO or '本機檔案（repo_url.txt 尚未填寫）'}")
 
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description="產生最終報告")
-    a.add_argument("--version", default="v1")
+    a.add_argument("--version", default="v2")
     build(a.parse_args().version)
