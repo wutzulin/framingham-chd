@@ -1,0 +1,58 @@
+{
+ "rows_before": 4240,
+ "rows_after": 4240,
+ "complete_before": 3658,
+ "complete_after": 3686,
+ "missing_before": 645,
+ "missing_after": 616,
+ "n_changes": 33,
+ "by_rule": {
+  "R1": 31,
+  "R2": 2
+ },
+ "missing": [
+  {
+   "col": "education",
+   "label": "教育程度（1–4）",
+   "before": 105,
+   "after": 105
+  },
+  {
+   "col": "cigsPerDay",
+   "label": "每日吸菸支數",
+   "before": 29,
+   "after": 29
+  },
+  {
+   "col": "BPMeds",
+   "label": "服用降血壓藥",
+   "before": 53,
+   "after": 22
+  },
+  {
+   "col": "totChol",
+   "label": "總膽固醇（mg/dL）",
+   "before": 50,
+   "after": 52
+  },
+  {
+   "col": "BMI",
+   "label": "BMI（kg/m²）",
+   "before": 19,
+   "after": 19
+  },
+  {
+   "col": "heartRate",
+   "label": "心率（次/分）",
+   "before": 1,
+   "after": 1
+  },
+  {
+   "col": "glucose",
+   "label": "血糖（mg/dL）",
+   "before": 388,
+   "after": 388
+  }
+ ],
+ "clean_sha256": "c369825ae7f9b18af70683aad8a49f909049a092d4b4ff448edec52b43a8fe5a"
+}
