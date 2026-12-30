@@ -32,7 +32,8 @@ function xy(id,o){const W=o.w||760,H=o.h||340,L=62,B=46,T=14,R=16,[x0,x1]=o.xr,[
   o.xt.forEach(v=>g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${o.xf?o.xf(v):v}</text>`);
   (o.lines||[]).forEach(l=>g+=`<polyline fill="none" stroke="${l.c}" stroke-width="${l.w||2}" stroke-linejoin="round" points="${l.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`);
   (o.pts||[]).forEach(p=>{if(p.lo!==undefined)g+=`<line x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="${p.c}" stroke-width="2"/>`;
-    g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5}" fill="${p.c}" stroke="var(--card)" stroke-width="2"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="13" fill="transparent" ${p.r===0?'':'tabindex="0"'} data-t="${esc(p.t)}"/>`});
+    if(p.r!==0)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="${p.c}" stroke="var(--card)" stroke-width="2"/>`;
+    g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="13" fill="transparent" ${p.r===0?'':'tabindex="0"'} data-t="${esc(p.t)}"/>`});
   g+=`<text x="${(L+W-R)/2}" y="${H-8}" text-anchor="middle">${esc(o.xl)}</text><text transform="translate(13 ${(H-B+T)/2}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
   put(id,(o.legend?legend(o.legend):'')+`<svg viewBox="0 0 ${W} ${H}" role="img" style="max-width:${W}px;margin:auto">${g}</svg>`)}
 // 章節切換
