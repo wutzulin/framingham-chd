@@ -5,7 +5,7 @@
 ## 主要結果
 
 - 最終模型（L2 logistic regression）在 test set（848 人）的 **AUC 為 0.723，95% CI 0.676–0.769**。
-- autoresearch 跑 8 輪，5-fold CV AUC 由 0.723 到 0.728。增幅小於各折之間的差異，實質改善有限。
+- autoresearch 跑 8 輪，5-fold CV AUC 由 0.723 到 0.728。五折都上升，但每折只多 0.001–0.008，而且模型就是依這五折挑選的，實質改善有限。
 - 清理時修改 33 格、沒有刪除任何人，完整列由 3,658 增為 3,686。
 
 這是課堂練習，沒有外部驗證，不可用於臨床決策。
@@ -14,7 +14,7 @@
 
 **線上版：<https://wutzulin.github.io/framingham-chd/>**
 
-- 最終互動報告：[`reports/final_report_v1.html`](reports/final_report_v1.html)
+- 最終互動報告：[`reports/final_report_v2.html`](reports/final_report_v2.html)（v1 保留供對照，v2 更正了 CV 增幅的解讀）
 - 描述性統計報告：[`reports/descriptive_report_v1.html`](reports/descriptive_report_v1.html)
 - 文字回答：[`answers.md`](answers.md)；執行紀錄：[`logs/執行紀錄.md`](logs/執行紀錄.md)
 
@@ -37,6 +37,7 @@ python3 -m venv .venv
 .venv/bin/python src/s02_clean.py                     # 第 2 題
 .venv/bin/python src/s03_split.py                     # 切分
 .venv/bin/python evaluate.py                          # 最終模型 CV AUC：0.728162
+.venv/bin/python src/s04b_cv_folds.py                 # 基準與最終模型逐折比較
 .venv/bin/python src/s04_final_test.py --reproduce    # 重算 test AUC 並與已存結果比對
 .venv/bin/python src/s05_final_report.py              # 第 4 題
 ```
