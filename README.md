@@ -12,6 +12,8 @@
 
 ## 報告
 
+**線上版：<https://wutzulin.github.io/framingham-chd/>**
+
 - 最終互動報告：[`reports/final_report_v1.html`](reports/final_report_v1.html)
 - 描述性統計報告：[`reports/descriptive_report_v1.html`](reports/descriptive_report_v1.html)
 - 文字回答：[`answers.md`](answers.md)；執行紀錄：[`logs/執行紀錄.md`](logs/執行紀錄.md)
