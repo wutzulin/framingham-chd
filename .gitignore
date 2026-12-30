@@ -1,0 +1,10 @@
+# 機密：絕不進版控
+.env
+.env.*
+*.pem
+*.key
+# 環境與暫存
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

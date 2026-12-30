@@ -1,0 +1,2 @@
+# 原始檔保持逐位元組不變，避免 git 轉換換行
+data/framingham.csv -text
